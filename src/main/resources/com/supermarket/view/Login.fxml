@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.supermarket.controller.LoginController" styleClass="root-pane">
+    <center>
+        <HBox alignment="CENTER" spacing="28" styleClass="login-shell">
+            <VBox prefWidth="430" spacing="20" styleClass="login-hero">
+                <Label text="SMART MARKET" styleClass="login-brand"/>
+                <Label text="Enterprise Supermarket Management System" styleClass="login-subtitle" wrapText="true"/>
+                <Label text="Secure login for admins, cashiers and inventory employees. Manage products, expiry alerts, POS billing, reports and employee performance from one professional desktop system." styleClass="login-copy" wrapText="true"/>
+                <VBox spacing="12">
+                    <Label text="✓ Role-based access" styleClass="alert-safe"/>
+                    <Label text="✓ Live expiry monitoring" styleClass="alert-safe"/>
+                    <Label text="✓ Employee attendance and performance" styleClass="alert-safe"/>
+                </VBox>
+            </VBox>
+
+            <TabPane prefWidth="560" prefHeight="650" styleClass="auth-tabs">
+                <Tab text="Login" closable="false">
+                    <VBox spacing="16" styleClass="auth-card">
+                        <padding><Insets top="28" right="28" bottom="28" left="28"/></padding>
+                        <Label text="Welcome Back" styleClass="page-title"/>
+                        <Label text="Login using your supermarket username and password." styleClass="page-subtitle"/>
+                        <Label text="Username" styleClass="form-label"/>
+                        <TextField fx:id="loginUsername" promptText="admin" styleClass="search-field"/>
+                        <Label text="Password" styleClass="form-label"/>
+                        <PasswordField fx:id="loginPassword" promptText="admin123" styleClass="search-field" onAction="#handleLogin"/>
+                        <Button text="Login to Dashboard" onAction="#handleLogin" maxWidth="Infinity" styleClass="primary-button"/>
+                        <Label fx:id="loginMessage" wrapText="true" styleClass="error-label"/>
+                        <Label text="Default admin: username admin, password admin123" styleClass="hint-label" wrapText="true"/>
+                    </VBox>
+                </Tab>
+                <Tab text="Employee Sign Up" closable="false">
+                    <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                        <VBox spacing="12" styleClass="auth-card">
+                            <padding><Insets top="22" right="28" bottom="28" left="28"/></padding>
+                            <Label text="Create Employee Account" styleClass="page-title"/>
+                            <GridPane hgap="12" vgap="10">
+                                <Label text="Employee ID" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <TextField fx:id="signupEmployeeId" promptText="EMP-004" styleClass="search-field" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Full Name" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <TextField fx:id="signupFullName" promptText="Employee full name" styleClass="search-field" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                <Label text="CNIC" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <TextField fx:id="signupCnic" promptText="42101-0000000-0" styleClass="search-field" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="Phone" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <TextField fx:id="signupPhone" promptText="03xxxxxxxxx" styleClass="search-field" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <Label text="Email" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <TextField fx:id="signupEmail" promptText="employee@example.com" styleClass="search-field" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <Label text="Address" styleClass="form-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                <TextArea fx:id="signupAddress" promptText="Employee address" prefRowCount="2" styleClass="invoice-area" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                <Label text="Gender" styleClass="form-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="signupGender" styleClass="search-field" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                <Label text="Date of Birth" styleClass="form-label" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                                <DatePicker fx:id="signupDob" styleClass="date-field" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                                <Label text="Joining Date" styleClass="form-label" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                                <DatePicker fx:id="signupJoiningDate" styleClass="date-field" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                                <Label text="Job Role" styleClass="form-label" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="signupRole" styleClass="search-field" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+                                <Label text="Shift Timing" styleClass="form-label" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                                <ComboBox fx:id="signupShift" styleClass="search-field" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+                                <Label text="Username" styleClass="form-label" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+                                <TextField fx:id="signupUsername" promptText="cashier3" styleClass="search-field" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+                                <Label text="Password" styleClass="form-label" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                                <PasswordField fx:id="signupPassword" promptText="minimum 6 characters" styleClass="search-field" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+                            </GridPane>
+                            <Button text="Create Employee Login" onAction="#handleSignup" maxWidth="Infinity" styleClass="primary-button"/>
+                            <Label fx:id="signupMessage" wrapText="true" styleClass="error-label"/>
+                        </VBox>
+                    </ScrollPane>
+                </Tab>
+            </TabPane>
+        </HBox>
+    </center>
+</BorderPane>

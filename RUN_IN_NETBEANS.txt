@@ -1,0 +1,29 @@
+HOW TO RUN THIS PROJECT IN NETBEANS
+
+IMPORTANT: This is a JavaFX Maven project. Do not run it by selecting a single Java file.
+
+1. In NetBeans, go to:
+   File > Open Project
+
+2. Select the folder named:
+   SmartSupermarketSystem
+   Make sure this folder directly contains pom.xml.
+
+3. Wait until Maven finishes downloading dependencies.
+
+4. Right click the project > Clean and Build.
+
+5. Right click the project > Run.
+
+If NetBeans still asks for Main Class:
+Use this exact class name:
+com.supermarket.Main
+
+Alternative run command from terminal inside the project folder:
+mvn clean javafx:run
+
+If database error appears:
+1. Start MySQL.
+2. Create database by running database/smart_supermarket.sql.
+3. Update username/password in:
+   src/main/java/com/supermarket/util/DBConnection.java

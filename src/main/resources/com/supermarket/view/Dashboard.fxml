@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.supermarket.controller.DashboardController"
+            styleClass="root-pane">
+    <left>
+        <VBox prefWidth="250" styleClass="sidebar">
+            <padding><Insets top="26" right="18" bottom="18" left="18"/></padding>
+            <Label text="SMART MARKET" styleClass="brand-title"/>
+            <Label text="Enterprise POS System" styleClass="brand-subtitle"/>
+            <Separator styleClass="soft-separator"/>
+            <Button fx:id="navDashboard" text="🏠  Dashboard" onAction="#showDashboard" styleClass="nav-button-active" maxWidth="Infinity"/>
+            <Button fx:id="navProducts" text="📦  Products" onAction="#showProductsPage" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button fx:id="navPOS" text="🧾  Billing / POS" onAction="#showPOSPage" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button fx:id="navExpiry" text="⚠  Expiry Monitor" onAction="#showExpiryPage" styleClass="nav-button-warning" maxWidth="Infinity"/>
+            <Button fx:id="navReports" text="📊  Reports" onAction="#showReportsPage" styleClass="nav-button" maxWidth="Infinity"/>
+            <Button fx:id="navEmployees" text="👥  Employee Management" onAction="#showEmployeesPage" styleClass="nav-button" maxWidth="Infinity"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="currentUserLabel" text="👤 User" styleClass="hint-label" wrapText="true"/>
+            <Button text="Logout" onAction="#logout" styleClass="secondary-button" maxWidth="Infinity"/>
+            <Label fx:id="dbStatusLabel" text="● Checking database..." styleClass="db-status"/>
+        </VBox>
+    </left>
+
+    <center>
+        <ScrollPane fx:id="dashboardView" fitToWidth="true" styleClass="content-scroll">
+            <VBox spacing="22" styleClass="content-area">
+                <HBox alignment="CENTER_LEFT" spacing="16" styleClass="topbar">
+                    <VBox>
+                        <Label text="Dashboard Overview" styleClass="page-title"/>
+                        <Label text="Monitor products, sales, inventory and expiry alerts in real time" styleClass="page-subtitle"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="searchField" promptText="Search any product..." styleClass="search-field"/>
+                    <Button text="Search Products" onAction="#searchProducts" styleClass="secondary-button"/>
+                    <Button text="Refresh" onAction="#refreshDashboard" styleClass="primary-button"/>
+                </HBox>
+
+                <HBox fx:id="statsContainer" spacing="18">
+                    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                        <Label text="Total Products" styleClass="stat-title"/>
+                        <Label fx:id="totalProductsLabel" text="0" styleClass="stat-number"/>
+                        <Label text="Active inventory items" styleClass="stat-caption"/>
+                    </VBox>
+                    <VBox styleClass="stat-card-accent" HBox.hgrow="ALWAYS">
+                        <Label text="Daily Revenue" styleClass="stat-title"/>
+                        <Label fx:id="dailyRevenueLabel" text="Rs. 0" styleClass="stat-number"/>
+                        <Label text="Today's sales income" styleClass="stat-caption"/>
+                    </VBox>
+                    <VBox styleClass="stat-card-danger" HBox.hgrow="ALWAYS">
+                        <Label text="Low Stock" styleClass="stat-title"/>
+                        <Label fx:id="lowStockLabel" text="0" styleClass="stat-number"/>
+                        <Label text="Needs restocking" styleClass="stat-caption"/>
+                    </VBox>
+                    <VBox styleClass="stat-card-warning" HBox.hgrow="ALWAYS">
+                        <Label text="Expiring Soon" styleClass="stat-title"/>
+                        <Label fx:id="expiryAlertLabel" text="0" styleClass="stat-number"/>
+                        <Label text="Within next 7 days" styleClass="stat-caption"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="20">
+                    <VBox spacing="12" styleClass="glass-panel" HBox.hgrow="ALWAYS">
+                        <Label text="Weekly Revenue Analytics" styleClass="section-title"/>
+                        <BarChart fx:id="revenueChart" animated="true" legendVisible="false" prefHeight="310">
+                            <xAxis><CategoryAxis label="Day"/></xAxis>
+                            <yAxis><NumberAxis label="Revenue"/></yAxis>
+                        </BarChart>
+                    </VBox>
+                    <VBox spacing="12" styleClass="glass-panel-alert" prefWidth="390">
+                        <Label text="Live Expiry Notifications" styleClass="section-title"/>
+                        <VBox fx:id="alertContainer" spacing="10"/>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
